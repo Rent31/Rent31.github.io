@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Query Viewer</title>
+  <style>
+    body {
+      font-family: monospace;
+      padding: 20px;
+      background: #111;
+      color: #00ff88;
+    }
+  </style>
+</head>
+<body>
+  <h2>Query Parameters</h2>
+  <div id="output"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const output = document.getElementById("output");
+
+    if ([...params].length === 0) {
+      output.innerHTML = "No parameters found.";
+    } else {
+      for (const [key, value] of params) {
+        output.innerHTML += `${key}: ${value}<br>`;
+      }
+    }
+  </script>
+</body>
+</html>
